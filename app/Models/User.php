@@ -21,7 +21,8 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
-        'type'
+        'type',
+        'balance'
     ];
 
    protected $hidden = ['created_at', 'updated_at'];
@@ -32,6 +33,7 @@ class User extends Authenticatable
             'name' => 'string',
             'email' => 'string',
             'type' => TypeUser::class,
+            'balance' => 'decimal:2'
         ];
     }
 }

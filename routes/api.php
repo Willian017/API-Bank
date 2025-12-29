@@ -11,8 +11,8 @@ Route::group(['prefix' => '/user'], function(){
     Route::patch('/{user}',[UserController::class, 'update'])->name('user.update');
     Route::delete('/{user}',[UserController::class, 'destroy'])->name('user.destroy');
 
-    Route::patch('/founds/add/{user}', [UserController::class, 'addFounds'])->name('user.add-founds');
-    Route::patch('/founds/remove/{user}', [UserController::class, 'removeFounds'])->name('user.remove-founds');
+    Route::post('/funds/add/{user}', [UserController::class, 'addFunds'])->name('user.add-funds');
+    Route::post('/funds/remove/{user}', [UserController::class, 'removeFunds'])->name('user.remove-funds');
 });
 
 Route::group(['prefix' => '/transaction'], function(){

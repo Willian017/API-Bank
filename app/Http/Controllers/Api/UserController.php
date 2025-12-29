@@ -52,13 +52,37 @@ class UserController extends Controller
         return response()->noContent();
     }
 
-    public function addFounds()
+    public function addFunds(User $user, Request $request)
     {
-        
+        $data = $request->validate([
+            'funds' => ['required', 'numeric', 'min:0.01']
+        ]);
+
+        $user->increment('balance', $data['funds']);
+
+        return response()->json([
+            'data' => $user,
+            'message' => 'New balance is ' . $user->balance
+        ], 200);
     }
 
-    public function removeFounds()
+    public function removeFunds(User $user, Request $request)
     {
-        
+        $data = $request->validate([
+            'funds' => ['required', 'numeric', 'min:0.01']
+        ]);
+
+        if($user->balance < $data['funds'])
+            return response()->json([
+                'success' => false,
+                'message' => 'Insufficient balance. Current balance: ' . $user->balance
+            ], 400);
+
+        $user->decrement('balance', $data['funds']);
+
+        return response()->json([
+            'data' => $user,
+            'message' => 'New balance is ' . $user->balance
+        ], 200);
     }
 }
