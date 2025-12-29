@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Api\User;
 
+use App\Enum\TypeUser;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Enum;
 
 class StoreRequest extends FormRequest
 {
@@ -11,7 +13,7 @@ class StoreRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +24,9 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name' => ['required','string'],
+            'email' => ['required','email','unique:users,email'],
+            'type' => ['required', new Enum(TypeUser::class)]
         ];
     }
 }
