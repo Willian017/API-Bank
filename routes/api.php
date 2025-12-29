@@ -16,9 +16,14 @@ Route::group(['prefix' => '/user'], function(){
 });
 
 Route::group(['prefix' => '/transaction'], function(){
+
     Route::get('',[TransactionController::class, 'index'])->name('transaction');
-    Route::get('/{id}',[TransactionController::class, 'show'])->name('transaction.show');
+
+    Route::get('/{transaction}',[TransactionController::class, 'show'])->name('transaction.show');
+    Route::get('/send/{user}',[TransactionController::class, 'showSend'])->name('transaction.show-send');
+    Route::get('/recive/{user}',[TransactionController::class, 'showRecive'])->name('transaction.show-recive');
+
     Route::post('',[TransactionController::class, 'store'])->name('transaction.store');
-    Route::patch('/{id}',[TransactionController::class, 'update'])->name('transaction.update');
-    Route::delete('/{id}',[TransactionController::class, 'destroy'])->name('transaction.destroy');
+    // Route::patch('/{transaction}',[TransactionController::class, 'update'])->name('transaction.update');
+    // Route::delete('/{transaction}',[TransactionController::class, 'destroy'])->name('transaction.destroy');
 });

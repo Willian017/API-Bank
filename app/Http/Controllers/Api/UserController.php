@@ -12,23 +12,23 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
-        $perpage = $request->query('perpage',10);
+        $per_page = $request->query('per_page',10);
         $users = User::query();
 
         if($request->filled('name'))
             $users->where('name','like','%'.trim('name').'%');
 
-        $users = $users->paginate($perpage);
+        $users = $users->paginate($per_page);
 
         if($users->count() === 0)
             return response()->noContent(404);
 
-        return response()->json($users, 200);
+        return response()->json($users);
     }
 
     public function show(User $user)
     {
-        return response()->json($user,200);
+        return response()->json($user);
     }
 
     public function store(StoreRequest $request)
@@ -42,7 +42,7 @@ class UserController extends Controller
     {
         $user->update($request->validated());
 
-        return response()->json($user,200);
+        return response()->json($user);
     }
 
     public function destroy(User $user)
@@ -63,7 +63,7 @@ class UserController extends Controller
         return response()->json([
             'data' => $user,
             'message' => 'New balance is ' . $user->balance
-        ], 200);
+        ]);
     }
 
     public function removeFunds(User $user, Request $request)
@@ -83,6 +83,6 @@ class UserController extends Controller
         return response()->json([
             'data' => $user,
             'message' => 'New balance is ' . $user->balance
-        ], 200);
+        ]);
     }
 }

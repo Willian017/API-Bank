@@ -22,7 +22,9 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            
+            'user_sender' => ['required','exists:users,id'],
+            'user_reciver' => ['required','exists:users,id'],
+            'value' => ['required','numeric', 'min:0', 'decimal:0,2']
         ];
     }
 }

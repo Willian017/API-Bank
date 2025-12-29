@@ -14,6 +14,21 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function sentTransactions()
+    {
+        return $this->hasMany(Transaction::class, 'user_sender');
+    }
+
+    public function receivedTransactions()
+    {
+        return $this->hasMany(Transaction::class, 'user_reciver');
+    }
+
     protected $table = 'users';
     protected $primaryKey = 'id';
     public $timestamps = true;

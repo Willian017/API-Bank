@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_sender')->constrained('users');
+            $table->foreignId('user_reciver')->constrained('users');
+            $table->decimal('value',15,2);
             $table->timestamps();
         });
     }
