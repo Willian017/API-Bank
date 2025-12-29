@@ -16,7 +16,7 @@ class UserController extends Controller
         $users = User::query();
 
         if($request->filled('name'))
-            $users->where('name','like','%'.trim('name').'%');
+            $users->where('name','like','%'.trim($request->name).'%');
 
         $users = $users->paginate($per_page);
 
@@ -62,7 +62,7 @@ class UserController extends Controller
 
         return response()->json([
             'data' => $user,
-            'message' => 'New balance is ' . $user->balance
+            'message' => 'New balance is ' . $user->fresh()->balance
         ]);
     }
 
@@ -82,7 +82,7 @@ class UserController extends Controller
 
         return response()->json([
             'data' => $user,
-            'message' => 'New balance is ' . $user->balance
+            'message' => 'New balance is ' . $user->fresh()->balance
         ]);
     }
 }
